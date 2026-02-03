@@ -1,0 +1,55 @@
+<div class="theme-container">
+
+    <mat-card class="theme-card">
+        <mat-card-header>
+            <div class="header-content">
+                <mat-card-title>Theme Tester</mat-card-title>
+                <mat-card-subtitle>
+                    Cliente activo: <strong>{{ user.id }}</strong>
+                </mat-card-subtitle>
+            </div>
+        </mat-card-header>
+
+        <mat-card-content>
+
+            <!-- LOGO CENTRAL -->
+            <div class="logo-container" *ngIf="user?.data?.logo">
+                <img [src]="user.data.logo" alt="Logo del cliente" />
+            </div>
+
+            <!-- SECCIÓN DE CLIENTE -->
+            <section class="control-section-toggle">
+                <h3>Cambiar cliente</h3>
+                <div>
+
+                    <mat-button-toggle-group name="fontStyle" aria-label="Font Style"
+                        (change)="changeClient($event.value)" [value]="user?.id">
+                        <mat-button-toggle value="jrs">JRS</mat-button-toggle>
+                        <mat-button-toggle value="acme">ACME</mat-button-toggle>
+                    </mat-button-toggle-group>
+                </div>
+            </section>
+
+
+
+            <!-- SECCIÓN DE MODO -->
+            <section class="control-section">
+                <h3>Modo de tema</h3>
+                <mat-slide-toggle color="primary" [checked]="isDark" (change)="toggleMode($event.checked)">
+                    {{ isDark ? 'Dark mode' : 'Light mode' }}
+                </mat-slide-toggle>
+            </section>
+
+            <!-- BOTÓN GO -->
+            <div class="actions">
+                <!-- <button mat-raised-button color="primary" (click)="go()">
+                    Ir al remoto
+                </button> -->
+            </div>
+
+        </mat-card-content>
+    </mat-card>
+
+</div>
+
+<router-outlet></router-outlet>

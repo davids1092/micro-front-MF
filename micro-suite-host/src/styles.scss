@@ -1,0 +1,207 @@
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  @include mat.theme((color: (primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    ));
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: light;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+  height: 100%;
+}
+
+/* You can add global styles to this file, and also import other style files */
+
+/* ======================
+   Body y tipografía
+   ====================== */
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* ======================
+   Links
+   ====================== */
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ======================
+   Headers
+   ====================== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+/* ======================
+   Buttons Material
+   ====================== */
+button.mat-raised-button,
+button.mat-flat-button,
+button.mat-stroked-button,
+button.mat-icon-button,
+button.mat-fab,
+button.mat-mini-fab {
+  color: var(--text-color);
+  background-color: var(--primary-color);
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+
+button.mat-raised-button:hover,
+button.mat-flat-button:hover {
+  background-color: var(--secondary-color);
+}
+
+/* ======================
+   Card Material
+   ====================== */
+.mat-card {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.mat-mdc-card-title {
+  color: var(--primary-color);
+}
+
+
+/* ======================
+   Slide Toggle Material
+   ====================== */
+.mat-slide-toggle.mat-checked .mat-slide-toggle-bar {
+  background-color: var(--primary-color);
+}
+
+.mat-slide-toggle.mat-checked .mat-slide-toggle-thumb {
+  background-color: var(--secondary-color);
+}
+
+/* ======================
+   Button Toggle Material
+   ====================== */
+.mat-button-toggle-checked {
+  background-color: var(--primary-color);
+  color: var(--text-color);
+}
+
+/* ======================
+   Inputs y campos Material
+   ====================== */
+.mat-form-field {
+  color: var(--text-color);
+}
+
+.mat-form-field-appearance-fill .mat-form-field-flex {
+  background-color: var(--background-color);
+}
+
+.mat-input-element {
+  color: var(--text-color);
+}
+
+/* ======================
+   Tables Material
+   ====================== */
+.mat-table {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+.mat-header-cell {
+  background-color: var(--primary-color);
+  color: var(--text-color);
+}
+
+.mat-row {
+  &:nth-child(even) {
+    background-color: var(--secondary-color, #f5f5f5);
+  }
+}
+
+/* ======================
+   Toolbar y menus
+   ====================== */
+.mat-toolbar {
+  background-color: var(--primary-color);
+  color: var(--text-color);
+}
+
+.mat-menu-panel {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+/* ======================
+   Otros elementos comunes
+   ====================== */
+input,
+textarea,
+select {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  border: 1px solid var(--secondary-color);
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ======================
+   Scrollbars personalizados
+   ====================== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--secondary-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--background-color);
+}
